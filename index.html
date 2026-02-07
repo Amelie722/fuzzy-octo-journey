@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교육자료 수집 시스템</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 전체 컨테이너 -->
+    <div class="container">
+        <!-- 헤더 영역 -->
+        <header>
+            <h1>📚 교육자료 수집 시스템</h1>
+            <p>강의에 필요한 자료를 체계적으로 수집하고 관리하세요</p>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main>
+            <!-- 자료 입력 폼 섹션 -->
+            <section class="input-section">
+                <h2>✏️ 새 교육자료 추가</h2>
+
+                <!-- 자료 입력 폼 -->
+                <form id="materialForm">
+                    <!-- 제목 입력 -->
+                    <div class="form-group">
+                        <label for="title">제목 *</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="교육자료의 제목을 입력하세요"
+                            required
+                        >
+                    </div>
+
+                    <!-- 카테고리 선택 -->
+                    <div class="form-group">
+                        <label for="category">카테고리 *</label>
+                        <select id="category" required>
+                            <option value="">카테고리를 선택하세요</option>
+                            <option value="프로그래밍">프로그래밍</option>
+                            <option value="디자인">디자인</option>
+                            <option value="언어">언어</option>
+                            <option value="비즈니스">비즈니스</option>
+                            <option value="과학">과학</option>
+                            <option value="수학">수학</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+
+                    <!-- 내용 입력 -->
+                    <div class="form-group">
+                        <label for="content">내용 *</label>
+                        <textarea
+                            id="content"
+                            rows="8"
+                            placeholder="교육자료의 내용을 입력하세요"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- 유튜브 URL 입력 (선택 사항) -->
+                    <div class="form-group">
+                        <label for="youtubeUrl">유튜브 URL (선택사항)</label>
+                        <input
+                            type="text"
+                            id="youtubeUrl"
+                            placeholder="https://www.youtube.com/watch?v=..."
+                        >
+                        <button type="button" class="btn btn-info" id="loadYoutubeBtn">
+                            🎥 영상 정보 가져오기
+                        </button>
+                    </div>
+
+                    <!-- 유튜브 영상 미리보기 영역 -->
+                    <div id="youtubePreview" class="youtube-preview" style="display: none;">
+                        <div class="preview-content">
+                            <img id="youtubeThumbnail" src="" alt="유튜브 썸네일">
+                            <div class="preview-info">
+                                <h4 id="youtubeTitle"></h4>
+                                <p id="youtubeAuthor"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 유튜브 요약 입력 -->
+                    <div class="form-group" id="youtubeSummaryGroup" style="display: none;">
+                        <label for="youtubeSummary">
+                            영상 요약 (최대 300자)
+                            <span class="char-counter" id="summaryCounter">0/300자</span>
+                        </label>
+                        <textarea
+                            id="youtubeSummary"
+                            rows="5"
+                            maxlength="300"
+                            placeholder="영상을 시청한 후 핵심 내용을 300자 이내로 요약해주세요"
+                        ></textarea>
+                    </div>
+
+                    <!-- 제출 버튼 영역 -->
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">
+                            💾 저장하기
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">
+                            ❌ 취소
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 자료 목록 섹션 -->
+            <section class="list-section">
+                <div class="list-header">
+                    <h2>📋 저장된 교육자료</h2>
+                    <!-- 카테고리 필터 -->
+                    <div class="filter-group">
+                        <label for="filterCategory">필터:</label>
+                        <select id="filterCategory">
+                            <option value="전체">전체 보기</option>
+                            <option value="프로그래밍">프로그래밍</option>
+                            <option value="디자인">디자인</option>
+                            <option value="언어">언어</option>
+                            <option value="비즈니스">비즈니스</option>
+                            <option value="과학">과학</option>
+                            <option value="수학">수학</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 통계 정보 -->
+                <div class="stats">
+                    <span id="totalCount">총 0개의 자료</span>
+                </div>
+
+                <!-- 자료 목록을 표시할 영역 -->
+                <div id="materialList" class="material-list">
+                    <!-- 자바스크립트로 동적으로 생성됩니다 -->
+                </div>
+
+                <!-- 자료가 없을 때 표시될 메시지 -->
+                <div id="emptyMessage" class="empty-message">
+                    <p>아직 저장된 교육자료가 없습니다.</p>
+                    <p>위의 폼을 사용하여 첫 번째 자료를 추가해보세요!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 푸터 영역 -->
+        <footer>
+            <p>© 2026 교육자료 수집 시스템 | 모든 데이터는 브라우저에 안전하게 저장됩니다</p>
+        </footer>
+    </div>
+
+    <!-- 모달: 자료 상세 보기 및 수정 -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 자료 상세보기</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- 조회 모드 -->
+                <div id="viewMode">
+                    <div class="detail-item">
+                        <strong>제목:</strong>
+                        <p id="viewTitle"></p>
+                    </div>
+                    <div class="detail-item">
+                        <strong>카테고리:</strong>
+                        <span id="viewCategory" class="category-badge"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>내용:</strong>
+                        <p id="viewContent" class="content-display"></p>
+                    </div>
+                    <!-- 유튜브 정보 표시 (있는 경우) -->
+                    <div id="viewYoutubeSection" class="detail-item" style="display: none;">
+                        <strong>📺 유튜브 영상:</strong>
+                        <div class="youtube-info">
+                            <a id="viewYoutubeLink" href="" target="_blank" rel="noopener noreferrer">
+                                <img id="viewYoutubeThumbnail" src="" alt="유튜브 썸네일">
+                            </a>
+                            <div class="youtube-details">
+                                <p id="viewYoutubeVideoTitle" class="youtube-video-title"></p>
+                                <p id="viewYoutubeSummary" class="youtube-summary"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <strong>등록일:</strong>
+                        <p id="viewDate"></p>
+                    </div>
+                </div>
+
+                <!-- 수정 모드 -->
+                <div id="editMode" style="display: none;">
+                    <div class="form-group">
+                        <label for="editTitle">제목</label>
+                        <input type="text" id="editTitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">카테고리</label>
+                        <select id="editCategory">
+                            <option value="프로그래밍">프로그래밍</option>
+                            <option value="디자인">디자인</option>
+                            <option value="언어">언어</option>
+                            <option value="비즈니스">비즈니스</option>
+                            <option value="과학">과학</option>
+                            <option value="수학">수학</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editContent">내용</label>
+                        <textarea id="editContent" rows="8"></textarea>
+                    </div>
+                    <div class="form-group" id="editYoutubeSummaryGroup" style="display: none;">
+                        <label for="editYoutubeSummary">
+                            영상 요약 (최대 300자)
+                            <span class="char-counter" id="editSummaryCounter">0/300자</span>
+                        </label>
+                        <textarea id="editYoutubeSummary" rows="5" maxlength="300"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="editBtn">✏️ 수정</button>
+                <button class="btn btn-success" id="saveEditBtn" style="display: none;">💾 저장</button>
+                <button class="btn btn-secondary" id="cancelEditBtn" style="display: none;">취소</button>
+                <button class="btn btn-danger" id="deleteBtn">🗑️ 삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 자바스크립트 파일 연결 -->
+    <script src="script.js"></script>
+</body>
+</html>
